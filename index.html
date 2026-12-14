@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;padding
 <div class="box"><b>去程 JX860 · 1/16（六）星宇航空</b><div class="fl"><div><big>12:00</big><small>桃園 TPE</small></div><div>✈️</div><div><big>16:30</big><small>函館 HKD</small></div></div>
 <div class="warn">⏰ 請於起飛前 2 小時（約 10:00）抵達桃園機場　飛行約 4 小時 30 分</div></div>
 <div class="box"><b>回程 JX851 · 1/20（三）星宇航空</b><div class="fl"><div><big>15:20</big><small>新千歲 CTS</small></div><div>✈️</div><div><big>19:05</big><small>桃園 TPE</small></div></div>
-<div class="warn">⏰ 請於起飛前 3 小時（約 12:20）抵達機場；行程建議約 12:00 抵達新千歲機場，預留報到與採買時間</div>
+<div class="warn">⏰ 請於起飛前 2 小時（約 13:20）抵達機場；行程建議約 12:00 抵達新千歲機場，預留報到與採買時間</div>
 <p class="note">日本比台灣快 1 小時。出發前請再確認航班時間與行李額度；回程日不要安排遠距離景點。</p></div></section>
 
 <section id="weather"><h2>🌤️ 天氣</h2><div class="box" id="wx">載入中…</div></section>
@@ -89,31 +89,31 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;padding
 </main>
 <footer>行程時刻多為預定或候選時間，出發前請務必核對官方時刻表。冬季北海道以安全與交通穩定為優先。</footer>
 <script>
-/* 主視覺照片網址：填入後會自動顯示，留空則為純深藍背景 */
-var HERO="";
+/* 主視覺照片網址：填入後會自動顯示，載入失敗則為純深藍背景 */
+var HERO="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMc5poSX-_xb9t89NtMVYXTFz27Mze6BINDHqMYPROfD6jQ54qKN2zo8Ly&s=10";
 if(HERO){var hi=document.createElement("img");hi.alt="";hi.referrerPolicy="no-referrer";hi.src=HERO;hi.onerror=function(){hi.remove()};var hh=document.querySelector(".hero");hh.insertBefore(hi,hh.firstChild)}
 function mp(q){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
-/* i: 照片網址，留空則只顯示淡灰色佔位框 */
+/* i: 照片網址 */
 var spots=[
-{n:"函館山夜景",i:"",t:["夜景","纜車","1/16"],d:"優先行程，纜車依天候與能見度決定；停駛不勉強，也不保證能補看。",q:"函館山ロープウェイ"},
-{n:"金森紅磚倉庫＆八幡坂",i:"",t:["港灣","拍照","視體力"],d:"下山後有時間再去，商店晚上可能已打烊。",q:"金森赤レンガ倉庫"},
-{n:"五稜郭塔＆公園",i:"",t:["雪景","1/17","可縮短"],d:"欣賞星形城郭，行程吃緊時可縮短或取消。",q:"五稜郭タワー"},
-{n:"旭山動物園",i:"",t:["企鵝散步","小團"],d:"1/18 小團行程，企鵝散步依公告與天候，不保證一定看到。",q:"旭山動物園"},
-{n:"美瑛聖誕樹＆白鬚瀑布",i:"",t:["雪景","小團"],d:"美瑛雪景拍照，注意勿進入私人土地，橋面與周邊易結冰。",q:"白ひげの滝"},
-{n:"精靈露台",i:"",t:["燈光","小團"],d:"冬季燈光與木屋氛圍，預留拍照與散步時間。",q:"ニングルテラス 富良野"},
-{n:"北海道神宮",i:"",t:["參拜","1/19 A 方案"],d:"可購買御守或御朱印，停留不宜過久，以免壓縮小樽時間。",q:"北海道神宮"},
-{n:"小樽堺町通＆運河",i:"",t:["逛街","運河雪景","1/19 A 方案"],d:"先逛堺町通再拍運河，店家比餐廳早打烊；1 月日落早。",q:"小樽運河"},
-{n:"狸小路商店街",i:"",t:["購物","有屋頂","彈性"],d:"藥妝、零食、伴手禮，天候差時的室內購物首選。",q:"狸小路商店街"}];
+{n:"函館山夜景",i:"https://static.gltjp.com/glt/data/article/21000/20398/20230906_140504_f8a9b04d_w1920.webp",t:["夜景","纜車","1/16"],d:"優先行程，纜車依天候與能見度決定；停駛不勉強，也不保證能補看。",q:"函館山ロープウェイ"},
+{n:"金森紅磚倉庫＆八幡坂",i:"https://natasha-traveler.tw/wp-content/uploads/2024/10/81382827_10220947531587055_1534596311691558912_n-2.jpg",t:["港灣","拍照","視體力"],d:"下山後有時間再去，商店晚上可能已打烊。",q:"金森赤レンガ倉庫"},
+{n:"五稜郭塔＆公園",i:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzWbItTMDcPo9LDkWWx-B7GRqhhPwjy-HZD81crWaH3IDYJKZuDcVFMhoN&s=10",t:["雪景","1/17","可縮短"],d:"欣賞星形城郭，行程吃緊時可縮短或取消。",q:"五稜郭タワー"},
+{n:"旭山動物園",i:"https://res.klook.com/images/fl_lossy.progressive,q_65/c_fill,w_798,h_529/w_49,x_9,y_9,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/noluuykrzwdtj03bp73z/%E6%9C%AD%E5%B9%8C%E6%97%AD%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92%E5%92%8C%E9%9D%92%E6%B1%A0%E4%B8%80%E6%97%A5%E9%81%8A%E5%A4%A7%E5%9E%8B%E5%9C%98%E9%AB%94%E9%81%8A.jpg",t:["企鵝散步","小團"],d:"1/18 小團行程，企鵝散步依公告與天候，不保證一定看到。",q:"旭山動物園"},
+{n:"美瑛聖誕樹＆白鬚瀑布",i:"https://www.urielshen.com/image/catalog/02-POINT/18-JAPAN/12BAHAIDO/%E5%8C%97%E6%B5%B7%E9%81%93%E7%BE%8E%E7%91%9B-%E7%99%BD%E9%AC%9A%E7%80%91%E5%B8%83%20(1).jpg?v=1712418914",t:["雪景","小團"],d:"美瑛雪景拍照，注意勿進入私人土地，橋面與周邊易結冰。",q:"白ひげの滝"},
+{n:"精靈露台",i:"https://res.klook.com/images/fl_lossy.progressive,q_65/c_fill,w_1000,h_600/w_61,x_11,y_11,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/gu3kugdmhzvbzzxm2eir/%E5%8C%97%E6%B5%B7%E9%81%93%E7%BE%8E%E7%91%9B%E5%AF%8C%E8%89%AF%E9%87%8E%E4%B8%80%E6%97%A5%E9%81%8A:%E5%9B%9B%E5%AD%A3%E5%BD%A9%E4%B9%8B%E4%B8%98%E3%83%BB%E5%86%AC%E5%AD%A3%E5%8F%AF%E9%81%B8%E9%9B%AA%E5%9C%B0%E6%91%A9%E6%89%98%E3%83%BB%E7%99%BD%E9%AC%9A%E7%80%91%E5%B8%83%E3%83%BB%E6%A3%AE%E6%9E%97%E7%B2%BE%E9%9D%88%E9%9C%B2%E5%8F%B0.jpg",t:["燈光","小團"],d:"冬季燈光與木屋氛圍，預留拍照與散步時間。",q:"ニングルテラス 富良野"},
+{n:"北海道神宮",i:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeK43Z544_-0d9Uw2P19gXIe2sIlC_m6cMaapGptaVxA&s=10",t:["參拜","1/19 A 方案"],d:"可購買御守或御朱印，停留不宜過久，以免壓縮小樽時間。",q:"北海道神宮"},
+{n:"小樽堺町通＆運河",i:"https://res.klook.com/image/upload/c_crop,h_960,w_1536,x_0,y_33,z_0.5/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/dt5rlxwfsgpjzhqdfxzl.jpg",t:["逛街","運河雪景","1/19 A 方案"],d:"先逛堺町通再拍運河，店家比餐廳早打烊；1 月日落早。",q:"小樽運河"},
+{n:"狸小路商店街",i:"https://static.gltjp.com/glt/data/article/21000/20464/20240728_040547_21a45ecf_w1920.webp",t:["購物","有屋頂","彈性"],d:"藥妝、零食、伴手禮，天候差時的室內購物首選。",q:"狸小路商店街"}];
 var foods=[
-{n:"幸運小丑漢堡",i:"",t:["函館","1/16 晚餐","彈性"],d:"尚未指定分店與訂位，視纜車與營業時間調整。",q:"ラッキーピエロ 函館"},
-{n:"函館朝市帝王蟹",i:"",t:["帝王蟹","1/17 早餐"],d:"點餐前確認價格、重量、產地與料理費，部分店家可刷卡，備好日幣現金。",q:"函館朝市"},
-{n:"士別成吉思汗 札幌本店",i:"",t:["已訂位","Seat Only"],d:"1/17 18:30，2 位，不含套餐。南 3 條西 2 丁目 2-1。",q:"士別成吉思汗 札幌本店 南3条西2丁目"},
-{n:"札幌拉麵信玄",i:"",t:["1/18 晚餐","未預約"],d:"熱門店可能排隊，視體力與排隊狀況決定，不要犧牲休息。",q:"札幌らーめん 信玄"},
-{n:"根室花丸 Stellar Place 店",i:"",t:["迴轉壽司","1/19 B 方案"],d:"札幌車站 Stellar Place，現場抽號碼牌候位，不視為已預約。",q:"根室花まる ステラプレイス店"},
-{n:"Suage+ 湯咖哩",i:"",t:["湯咖哩","1/19 晚餐"],d:"現場候位，付款以現金或 PayPay 為主，出發前確認營業與最後點餐時間。",q:"Suage+ 札幌"}];
+{n:"幸運小丑漢堡",i:"https://banbi.tw/wp-content/uploads/20171206173507_10.jpg",t:["函館","1/16 晚餐","彈性"],d:"尚未指定分店與訂位，視纜車與營業時間調整。",q:"ラッキーピエロ 函館"},
+{n:"函館朝市帝王蟹",i:"https://img.newamazing.com.tw/eweb_newamazing/japan/hokkaido/images/hakodate-morning-market/hakodate-01.jpg",t:["函館","帝王蟹","1/17 早餐"],d:"點餐前確認價格、重量、產地與料理費，部分店家可刷卡，備好日幣現金。",q:"函館朝市"},
+{n:"士別成吉思汗 札幌本店",i:"https://rimage.gnst.jp/livejapan.com/public/article/detail/a/10/00/a1000067/img/zh-tw/a1000067_parts_5bac71ab39109.jpg",t:["札幌","已訂位","Seat Only"],d:"1/17 18:30，2 位，不含套餐。南 3 條西 2 丁目 2-1。",q:"士別成吉思汗 札幌本店 南3条西2丁目"},
+{n:"信玄拉麵",i:"https://www.bring-you.info/imgs/2023/12/ramen-shingen-12.jpg",t:["札幌","味噌拉麵","未預約"],d:"1/18 晚餐彈性安排（小團約 19:30 返回札幌後）。熱門店，可能需要排隊；先看排隊狀況與體力，太久或媽媽疲累就改吃飯店附近，不要犧牲休息。",q:"札幌らーめん 信玄"},
+{n:"湯咖哩 Suage+",i:"https://tenjo.tw/wp-content/uploads/2018/09/DSC_9045.jpg",t:["札幌","湯咖哩","1/19 晚餐"],d:"1/19 晚餐約 18:00–19:30（小樽返回後，或札幌市區備案）。預計免預約、現場候位；先前查詢以現金或 PayPay 付款為主，建議備現金，出發前再確認營業時間與最後點餐時間。",q:"Suage+ 札幌"},
+{n:"根室花丸 Stellar Place 店",i:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdMKWkYN98QDqA5jCTnjwxYJixflLUWZprm_vtCS25Dw&s=10",t:["札幌","迴轉壽司","1/19 B 方案"],d:"1/19 午餐約 12:00–13:30（僅暴雪備案）。位於札幌車站 Stellar Place，現場抽整理券候位，建議先取號再逛街；不視為已預約。",q:"根室花まる ステラプレイス店"}];
 var hotels=[
-{n:"JR Inn Hakodate",i:"",t:["1/16 入住","1/17 退房","連通函館站"],d:"函館市若松町 12-14。與 JR 函館車站直接連通，函館朝市步行可達；退房後可寄放行李。",q:"JR Inn Hakodate"},
-{n:"Mitsui Garden Hotel Sapporo West",i:"",t:["1/17–1/20","3 晚","近札幌站"],d:"札幌市中央區北 5 條西 6-2-4。JR 札幌站西側出口步行約 4 分，往新千歲機場、集合與返回都方便。",q:"三井ガーデンホテル札幌ウエスト"}];
+{n:"JR Inn Hakodate",i:"https://ak-d.tripcdn.com/images/0223712000kyksg89F3C3_W_600_0_R5.webp",t:["1/16 入住","1/17 退房","連通函館站"],d:"函館市若松町 12-14。與 JR 函館車站直接連通，函館朝市步行可達；退房後可寄放行李。",q:"JR Inn Hakodate"},
+{n:"Mitsui Garden Hotel Sapporo West",i:"https://www.gardenhotels.co.jp/assets/images/sapporo-west/photogallery/entrance_day_2.jpg",t:["1/17–1/20","3 晚","近札幌站"],d:"札幌市中央區北 5 條西 6-2-4。JR 札幌站西側出口步行約 4 分，往新千歲機場、集合與返回都方便。",q:"三井ガーデンホテル札幌ウエスト"}];
 function cards(id,a){document.getElementById(id).innerHTML=a.map(function(x){
 return'<div class="card"><div class="cv">'+(x.i?'<img referrerpolicy="no-referrer" loading="lazy" alt="'+x.n+'" src="'+x.i+'" onerror="this.hidden=true">':'')+'</div><div class="cb"><h3>'+x.n+'</h3>'+x.t.map(function(t){return'<span class="tag">'+t+'</span>'}).join("")+'<p>'+x.d+'</p><a class="map" target="_blank" rel="noopener" href="'+mp(x.q)+'">📍 地圖</a></div></div>'}).join("")}
 cards("spotRow",spots);cards("foodRow",foods);cards("hotelRow",hotels);
@@ -167,7 +167,7 @@ var D=[
 ["19:30","狸小路（視體力）","累了就直接回飯店","狸小路商店街"]]},
 {n:"B 札幌市區購物",y:"啟動條件：札幌至小樽 JR 停駛或大幅延誤、暴風雪強風，或不適合帶媽媽到小樽戶外。不去小樽也不勉強去北海道神宮，以室內與有屋頂路段為主。",s:[
 ["10:00","札幌車站周邊購物","大丸札幌店、Stellar Place、APiA 地下街","大丸札幌店"],
-["12:00","午餐：根室花丸 Stellar Place 店","迴轉壽司，現場抽號碼牌，先確認候位再逛街","根室花まる ステラプレイス店"],
+["12:00","午餐：根室花丸 Stellar Place 店","迴轉壽司，現場抽整理券，先確認候位再逛街","根室花まる ステラプレイス店"],
 ["13:30","大通地下街","Aurora Town、Pole Town，減少在雪地走路","オーロラタウン 札幌"],
 ["15:00","狸小路商店街、唐吉訶德","有屋頂，藥妝零食伴手禮","ドン・キホーテ 狸小路"],
 ["18:00","晚餐：Suage+ 湯咖哩","現場候位，備現金","Suage+ 札幌"],
