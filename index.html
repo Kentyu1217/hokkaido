@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 北海道冬季之旅</title>
+<style>
+:root{--ink:#10243e;--sub:#5b6b80;--blue:#2f7df6;--ice:#dff1ff;--bg:#f2f7fc;--card:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px}
+.hero{position:relative;overflow:hidden;padding:48px 16px 60px;background:#0b1d4a;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:rgba(11,29,74,.4)}
+.snow{position:absolute;inset:-100% 0 0;z-index:1;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(3px 3px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#fff9,transparent),radial-gradient(2px 2px at 60px 140px,#fff,transparent);background-size:180px 180px;animation:fall 14s linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(100%)}}
+.glass{position:relative;z-index:2;max-width:560px;margin:auto;padding:22px 18px;text-align:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.glass h1{font-size:22px;line-height:1.35}.glass p{opacity:.9;margin-top:6px}
+.cd{display:flex;gap:8px;justify-content:center;margin:16px 0 10px}
+.cd div{min-width:62px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.25)}
+.cd b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.cd span{font-size:12px}
+.pill{display:inline-block;margin:4px 3px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.28);font-size:13px}
+nav{position:sticky;top:10px;z-index:9;margin:-26px 10px 0;padding:6px;display:flex;gap:6px;overflow-x:auto;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:99px;box-shadow:0 6px 20px rgba(20,60,120,.18);scrollbar-width:none}
+nav a{flex:none;padding:8px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav a:active,nav a:hover{background:var(--blue);color:#fff}
+main{max-width:760px;margin:auto;padding:0 14px}
+section{margin-top:28px}h2{font-size:19px;margin-bottom:10px}
+.box{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(20,60,120,.08);margin-bottom:10px}
+.fl{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:8px}
+.fl big{font-size:24px;font-weight:700;display:block}.fl small{color:var(--sub)}
+.warn{margin-top:12px;padding:8px 12px;border-radius:12px;background:#fff4d6;color:#8a5a00;font-size:14px}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.card{flex:none;width:240px;scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(20,60,120,.12)}
+.cv{position:relative;height:130px;background:#e3e9f1;overflow:hidden}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:12px 14px 14px}.cb h3{font-size:16px}.cb p{font-size:13px;color:var(--sub);margin:6px 0 10px}
+.tag{display:inline-block;margin:6px 4px 0 0;padding:2px 9px;border-radius:99px;background:var(--ice);color:#1c5fb8;font-size:12px}
+.map{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--blue);color:#fff;text-decoration:none;font-size:13px}
+.wx{display:flex;gap:10px;overflow-x:auto;margin-bottom:8px}.wx div{flex:none;min-width:96px;text-align:center;padding:10px;border-radius:14px;background:var(--ice)}
+.wx b{font-size:18px;display:block}.note{font-size:13px;color:var(--sub);margin-top:8px}
+.dc{background:#e9f1fa;border-radius:22px;padding:16px 14px;margin-bottom:16px}
+.dc h3{font-size:20px}.sub{font-size:14px;color:var(--sub);margin:2px 0 10px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sw button{border:0;padding:7px 14px;border-radius:99px;background:#fff;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer}
+.sw button.on{background:var(--blue);color:#fff}
+.yl{padding:10px 12px;border-radius:12px;background:#fff4c2;color:#7a5a00;font-size:13px;margin-bottom:10px}
+.st{background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(20,60,120,.08)}
+.st .tm{color:var(--blue);font-weight:700;font-size:13px}
+.st h4{font-size:15px;margin:2px 0}
+.rq{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid #e53935;color:#e53935;border-radius:6px;font-size:11px;font-weight:600;vertical-align:middle}
+.rq.ok{border-color:#2e9e5b;color:#2e9e5b}
+.st p{font-size:13px;color:var(--sub);margin:2px 0 6px}
+.pg{height:14px;border-radius:99px;background:#dbe7f5;overflow:hidden}.pg i{display:block;height:100%;width:0;background:#2f7df6;transition:width .3s}
+.ck{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eef2f7;font-size:14px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--blue);flex:none}.ck.done span{text-decoration:line-through;color:#9aa7b8}
+.rs{display:block;margin:6px auto 0;padding:10px 22px;border:0;border-radius:99px;background:#e53935;color:#fff;font-size:14px;cursor:pointer}
+.tip{background:var(--card);border-radius:18px;margin-bottom:10px;box-shadow:0 4px 16px rgba(20,60,120,.08)}
+.tip>button{all:unset;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:14px 16px;cursor:pointer;font-weight:700}
+.tip>button:after{content:"▾";transition:.2s}.tip.open>button:after{transform:rotate(180deg)}
+.body{display:none;padding:0 16px 14px;font-size:14px}.open>.body{display:block}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px;padding:0 14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="snow"></div>
+<div class="glass"><div style="font-size:13px;letter-spacing:2px">HOKKAIDO WINTER 2027</div>
+<h1>北海道冬季之旅<br>函館・札幌・美瑛・小樽</h1>
+<p>2027/1/16（六）– 1/20（三）</p>
+<div class="cd" id="cd"></div>
+<span class="pill">5天4夜</span><span class="pill">2 人</span><span class="pill">大眾交通＋小團</span></div></header>
+<nav>
+<a href="#flight">✈️ 航班</a><a href="#weather">🌤️ 天氣</a><a href="#spots">📍 景點</a><a href="#food">🍜 美食</a><a href="#hotel">🏨 住宿</a><a href="#plan">🗓️ 行程</a><a href="#check">✅ 清單</a><a href="#tips">💼 提醒</a>
+</nav>
+<main>
+<section id="flight"><h2>✈️ 航班資訊</h2>
+<div class="box"><b>去程 JX860 · 1/16（六）星宇航空</b><div class="fl"><div><big>12:00</big><small>桃園 TPE</small></div><div>✈️</div><div><big>16:30</big><small>函館 HKD</small></div></div>
+<div class="warn">⏰ 請於起飛前 2 小時（約 10:00）抵達桃園機場　飛行約 4 小時 30 分</div></div>
+<div class="box"><b>回程 JX851 · 1/20（三）星宇航空</b><div class="fl"><div><big>15:20</big><small>新千歲 CTS</small></div><div>✈️</div><div><big>19:05</big><small>桃園 TPE</small></div></div>
+<div class="warn">⏰ 請於起飛前 2 小時（約 13:20）抵達機場；行程建議約 12:00 抵達新千歲機場，預留報到與採買時間</div>
+<p class="note">日本比台灣快 1 小時。出發前請再確認航班時間與行李額度；回程日不要安排遠距離景點。</p></div></section>
+
+<section id="weather"><h2>🌤️ 天氣</h2><div class="box" id="wx">載入中…</div></section>
+<section id="spots"><h2>📍 景點</h2><div class="row" id="spotRow"></div></section>
+<section id="food"><h2>🍜 美食</h2><div class="row" id="foodRow"></div></section>
+<section id="hotel"><h2>🏨 住宿</h2><div class="row" id="hotelRow"></div></section>
+<section id="plan"><h2>🗓️ 每日行程</h2><div id="days"></div></section>
+<section id="check"><h2>✅ 行李與待辦清單</h2><div class="box"><b id="pt">已完成 0 / 0 項 (0%)</b><div class="pg" style="margin-top:8px"><i id="pb"></i></div></div><div id="cl"></div><button class="rs" id="rs" type="button">重設全部勾選</button></section>
+<section id="tips"><h2>💼 旅遊小提醒</h2><div id="tipList"></div></section>
+</main>
+<footer>行程時刻多為預定或候選時間，出發前請務必核對官方時刻表。冬季北海道以安全與交通穩定為優先。</footer>
+<script>
+/* 主視覺照片網址：填入後會自動顯示，留空則為純深藍背景 */
+var HERO="";
+if(HERO){var hi=document.createElement("img");hi.alt="";hi.referrerPolicy="no-referrer";hi.src=HERO;hi.onerror=function(){hi.remove()};var hh=document.querySelector(".hero");hh.insertBefore(hi,hh.firstChild)}
+function mp(q){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+/* i: 照片網址，留空則只顯示淡灰色佔位框 */
+var spots=[
+{n:"函館山夜景",i:"",t:["夜景","纜車","1/16"],d:"優先行程，纜車依天候與能見度決定；停駛不勉強，也不保證能補看。",q:"函館山ロープウェイ"},
+{n:"金森紅磚倉庫＆八幡坂",i:"",t:["港灣","拍照","視體力"],d:"下山後有時間再去，商店晚上可能已打烊。",q:"金森赤レンガ倉庫"},
+{n:"五稜郭塔＆公園",i:"",t:["雪景","1/17","可縮短"],d:"欣賞星形城郭，行程吃緊時可縮短或取消。",q:"五稜郭タワー"},
+{n:"旭山動物園",i:"",t:["企鵝散步","小團"],d:"1/18 小團行程，企鵝散步依公告與天候，不保證一定看到。",q:"旭山動物園"},
+{n:"美瑛聖誕樹＆白鬚瀑布",i:"",t:["雪景","小團"],d:"美瑛雪景拍照，注意勿進入私人土地，橋面與周邊易結冰。",q:"白ひげの滝"},
+{n:"精靈露台",i:"",t:["燈光","小團"],d:"冬季燈光與木屋氛圍，預留拍照與散步時間。",q:"ニングルテラス 富良野"},
+{n:"北海道神宮",i:"",t:["參拜","1/19 A 方案"],d:"可購買御守或御朱印，停留不宜過久，以免壓縮小樽時間。",q:"北海道神宮"},
+{n:"小樽堺町通＆運河",i:"",t:["逛街","運河雪景","1/19 A 方案"],d:"先逛堺町通再拍運河，店家比餐廳早打烊；1 月日落早。",q:"小樽運河"},
+{n:"狸小路商店街",i:"",t:["購物","有屋頂","彈性"],d:"藥妝、零食、伴手禮，天候差時的室內購物首選。",q:"狸小路商店街"}];
+var foods=[
+{n:"幸運小丑漢堡",i:"",t:["函館","1/16 晚餐","彈性"],d:"尚未指定分店與訂位，視纜車與營業時間調整。",q:"ラッキーピエロ 函館"},
+{n:"函館朝市帝王蟹",i:"",t:["帝王蟹","1/17 早餐"],d:"點餐前確認價格、重量、產地與料理費，部分店家可刷卡，備好日幣現金。",q:"函館朝市"},
+{n:"士別成吉思汗 札幌本店",i:"",t:["已訂位","Seat Only"],d:"1/17 18:30，2 位，不含套餐。南 3 條西 2 丁目 2-1。",q:"士別成吉思汗 札幌本店 南3条西2丁目"},
+{n:"札幌拉麵信玄",i:"",t:["1/18 晚餐","未預約"],d:"熱門店可能排隊，視體力與排隊狀況決定，不要犧牲休息。",q:"札幌らーめん 信玄"},
+{n:"根室花丸 Stellar Place 店",i:"",t:["迴轉壽司","1/19 B 方案"],d:"札幌車站 Stellar Place，現場抽號碼牌候位，不視為已預約。",q:"根室花まる ステラプレイス店"},
+{n:"Suage+ 湯咖哩",i:"",t:["湯咖哩","1/19 晚餐"],d:"現場候位，付款以現金或 PayPay 為主，出發前確認營業與最後點餐時間。",q:"Suage+ 札幌"}];
+var hotels=[
+{n:"JR Inn Hakodate",i:"",t:["1/16 入住","1/17 退房","連通函館站"],d:"函館市若松町 12-14。與 JR 函館車站直接連通，函館朝市步行可達；退房後可寄放行李。",q:"JR Inn Hakodate"},
+{n:"Mitsui Garden Hotel Sapporo West",i:"",t:["1/17–1/20","3 晚","近札幌站"],d:"札幌市中央區北 5 條西 6-2-4。JR 札幌站西側出口步行約 4 分，往新千歲機場、集合與返回都方便。",q:"三井ガーデンホテル札幌ウエスト"}];
+function cards(id,a){document.getElementById(id).innerHTML=a.map(function(x){
+return'<div class="card"><div class="cv">'+(x.i?'<img referrerpolicy="no-referrer" loading="lazy" alt="'+x.n+'" src="'+x.i+'" onerror="this.hidden=true">':'')+'</div><div class="cb"><h3>'+x.n+'</h3>'+x.t.map(function(t){return'<span class="tag">'+t+'</span>'}).join("")+'<p>'+x.d+'</p><a class="map" target="_blank" rel="noopener" href="'+mp(x.q)+'">📍 地圖</a></div></div>'}).join("")}
+cards("spotRow",spots);cards("foodRow",foods);cards("hotelRow",hotels);
+
+/* stop: [time,title,note,mapQuery,tag] tag: 已預約 或 待預約 */
+var D=[
+{t:"Day 1 | 1/16 六",s:"桃園 → 函館 → 函館山夜景（雪天有備案）",p:[
+{n:"A 函館山夜景",y:"優先上函館山，但纜車是否營運以當天公告為準。強風、積雪或能見度差時不勉強，改看 B 備案。",s:[
+["12:00","星宇 JX860 桃園起飛","約 4 小時 30 分","桃園國際機場","已預約"],
+["16:30","抵達函館機場","入境、領行李","函館空港"],
+["17:00","機場巴士往函館市區","約 20 分，依班次與路況","函館空港"],
+["17:45","JR Inn Hakodate 入住、放行李","連通函館車站","JR Inn Hakodate","已預約"],
+["18:00","函館山纜車上山看夜景","預留約 1 小時拍照，天氣好、能見度佳才上山","函館山ロープウェイ"],
+["20:00","金森紅磚倉庫、八幡坂","時間與體力允許再去，商店可能已打烊","金森赤レンガ倉庫"],
+["彈性","晚餐：幸運小丑漢堡","尚未指定分店與訂位，依營業時間調整","ラッキーピエロ 函館"]]},
+{n:"B 纜車停駛備案",y:"不要把纜車停駛當成一定能補看夜景；以安全為優先。",s:[
+["17:45","JR Inn Hakodate 入住","","JR Inn Hakodate","已預約"],
+["18:30","函館市區、金森紅磚倉庫周邊散步","注意防滑與保暖","金森赤レンガ倉庫"],
+["彈性","晚餐：幸運小丑漢堡","時間允許再去","ラッキーピエロ 函館"]]}]},
+{t:"Day 2 | 1/17 日",s:"函館朝市 → 五稜郭 → 特急北斗 → 札幌",p:[
+{y:"本日最需掌握時間：五稜郭可縮短或取消，特急北斗不能錯過。暴雪或延誤時以 JR 北海道公告為準，不假設巴士一定能運行；無法移動時以人身安全優先。",s:[
+["06:30","函館朝市早餐：帝王蟹","先確認價格、重量、產地、料理費；準備日幣現金","函館朝市"],
+["07:45","回 JR Inn 退房、寄放行李","前往五稜郭不攜帶大行李","JR Inn Hakodate"],
+["08:15","前往五稜郭","冬季優先考慮計程車","五稜郭公園"],
+["09:00","五稜郭塔與五稜郭公園","塔約 09:00 開放，出發前確認；最晚約 10:30–10:45 開始返回","五稜郭タワー"],
+["10:15","計程車返回函館車站","","函館駅"],
+["10:45","回飯店取行李、前往月台","","JR Inn Hakodate"],
+["11:15","車站候車、補充飲水與車上食物","不再安排遠距離景點","函館駅"],
+["12:14","JR 特急北斗：函館 → 札幌","預定 16:03 抵達；以 Eki-net 訂單與票面為準，提早辦理取票並備好付款信用卡","函館駅","已預約"],
+["16:03","步行至三井花園飯店札幌西入住","車站西側出口步行約 4 分","三井ガーデンホテル札幌ウエスト","已預約"],
+["18:30","晚餐：士別成吉思汗札幌本店","2 位，Seat Only 不含套餐；札幌市中央區南 3 條西 2 丁目 2-1","士別成吉思汗 札幌本店 南3条西2丁目","已預約"]]}]},
+{t:"Day 3 | 1/18 一",s:"旭山動物園・美瑛・白鬚瀑布・精靈露台",p:[
+{y:"9 人小團已預約，實際集合地點、時間與車輛以旅行社確認信為準，以下為預估。若大雪封路或團體取消，依旅行社通知，不自行前往旭川、美瑛，改札幌室內景點（車站百貨、白色戀人公園、札幌 Factory）。",s:[
+["08:00","札幌指定地點集合","以確認信為準","札幌駅","已預約"],
+["10:30","旭山動物園","冬季企鵝散步依公告與天候，不保證看到","旭山動物園","已預約"],
+["12:30","美瑛午餐與自由活動","依團體安排調整","美瑛駅","已預約"],
+["14:10","美瑛聖誕樹","雪景拍照，勿進入私人土地","美瑛 クリスマスツリーの木","已預約"],
+["15:10","白鬚瀑布","橋面與周邊易結冰","白ひげの滝","已預約"],
+["16:20","精靈露台","冬季燈光與木屋，預留拍照時間","ニングルテラス 富良野","已預約"],
+["19:30","返回札幌","依路況與天候","札幌駅"],
+["彈性","晚餐：札幌拉麵信玄","未預約，可能排隊；太久或媽媽疲累就改飯店附近簡單用餐","札幌らーめん 信玄"]]}]},
+{t:"Day 4 | 1/19 二",s:"天氣彈性日：小樽 或 札幌市區購物",p:[
+{n:"A 北海道神宮＋小樽",y:"JR 正常、天氣允許才前往。先確認札幌至小樽的 JR 運行狀態；不要為了購物錯過回札幌的車次，回程延誤時晚餐要有彈性。",s:[
+["09:00","北海道神宮","參拜與雪景，授與所時間出發前確認，勿停留過久","北海道神宮"],
+["10:00","返回札幌車站","","札幌駅"],
+["11:00","JR 往小樽","約 35–45 分，依車種班次","札幌駅"],
+["12:00","堺町通：午餐、甜點、伴手禮、玻璃工藝","店鋪比餐廳早打烊，先逛店","小樽堺町通り"],
+["14:30","小樽運河雪景","1 月日落早，建議下午提早拍照","小樽運河"],
+["16:30","JR 返回札幌","","小樽駅"],
+["18:00","晚餐：Suage+ 湯咖哩","現場候位，現金或 PayPay 為主；先確認營業與最後點餐時間","Suage+ 札幌"],
+["19:30","狸小路（視體力）","累了就直接回飯店","狸小路商店街"]]},
+{n:"B 札幌市區購物",y:"啟動條件：札幌至小樽 JR 停駛或大幅延誤、暴風雪強風，或不適合帶媽媽到小樽戶外。不去小樽也不勉強去北海道神宮，以室內與有屋頂路段為主。",s:[
+["10:00","札幌車站周邊購物","大丸札幌店、Stellar Place、APiA 地下街","大丸札幌店"],
+["12:00","午餐：根室花丸 Stellar Place 店","迴轉壽司，現場抽號碼牌，先確認候位再逛街","根室花まる ステラプレイス店"],
+["13:30","大通地下街","Aurora Town、Pole Town，減少在雪地走路","オーロラタウン 札幌"],
+["15:00","狸小路商店街、唐吉訶德","有屋頂，藥妝零食伴手禮","ドン・キホーテ 狸小路"],
+["18:00","晚餐：Suage+ 湯咖哩","現場候位，備現金","Suage+ 札幌"],
+["19:30","回飯店休息","不再安排遠距離景點","三井ガーデンホテル札幌ウエスト"]]}]},
+{t:"Day 5 | 1/20 三",s:"札幌 → 新千歲機場 → 桃園",p:[
+{y:"回程日最重要的是準時抵達機場，購物可以放棄。JR 延誤或停駛時立即查 JR 官方公告與替代交通，遇暴雪提早離開札幌。",s:[
+["08:00","早餐、整理行李、退房","確認護照、機票與購物物品","三井ガーデンホテル札幌ウエスト"],
+["09:00","札幌車站周邊最後購物","大丸札幌店、Stellar Place、APiA，不安排遠距離景點","札幌駅"],
+["10:30","JR Rapid Airport 往新千歲機場","約 35–40 分，建議 10:30–11:00 離開札幌","札幌駅"],
+["11:30","抵達新千歲機場報到、託運","預留國際線報到時間","新千歳空港"],
+["12:00","機場購物與用餐","伴手禮不要拖到登機前才買","新千歳空港"],
+["15:20","星宇 JX851 新千歲起飛","19:05 抵達桃園","新千歳空港","已預約"]]}]}];
+function stop(a){return'<div class="st"><div class="tm">'+a[0]+'</div><h4>'+a[1]+(a[4]?'<span class="rq'+(a[4]=="已預約"?' ok':'')+'">'+a[4]+'</span>':'')+'</h4><p>'+a[2]+'</p>'+(a[3]?'<a class="map" target="_blank" rel="noopener" href="'+mp(a[3])+'">📍 Google Maps</a>':'')+'</div>'}
+function show(i,k){var d=D[i],p=d.p[k];
+document.getElementById("b"+i).innerHTML='<div class="yl">⚠️ '+p.y+'</div>'+p.s.map(stop).join("");
+var bs=document.querySelectorAll("#sw"+i+" button");for(var j=0;j<bs.length;j++)bs[j].className=j==k?"on":""}
+document.getElementById("days").innerHTML=D.map(function(d,i){
+return'<div class="dc"><h3>'+d.t+'</h3><div class="sub">'+d.s+'</div>'+(d.p.length>1?'<div class="sw" id="sw'+i+'">'+d.p.map(function(p,k){return'<button type="button" data-d="'+i+'" data-k="'+k+'">'+p.n+'</button>'}).join("")+'</div>':'')+'<div id="b'+i+'"></div></div>'}).join("");
+D.forEach(function(d,i){show(i,0)});
+
+var C=[["📄 證件與票券",["護照（確認效期）","星宇去回程機票資訊","JR 特急北斗預約與付款紀錄","JR 取票用的信用卡","1/18 一日遊預約憑證","1/17 士別成吉思汗訂位紀錄","兩間飯店預約確認資料","旅遊平安險資料","護照與重要文件電子備份"]],
+["🧥 冬季保暖衣物",["發熱衣","保暖中層衣物","防風防水外套","保暖長褲","厚襪","防水防滑冬季鞋","圍巾、毛帽、手套","暖暖包","備用衣物","防滑鞋套（視鞋底狀況）"]],
+["🔌 日常與電子用品",["手機與充電器","行動電源","相機、電池與充電器、記憶卡","日本網路（eSIM／SIM／Wi-Fi）","日本插座轉接頭（A 型）","日幣現金","信用卡","個人藥品、口罩","面紙、濕紙巾","護唇膏、護手霜、保濕乳液","眼鏡／隱形眼鏡用品、盥洗用品","小型斜背包、折疊購物袋","輕便雨傘或防水用品","行李吊牌、行李秤"]],
+["📝 行前預約待辦",["確認星宇航班時間與行李額度","確認特急北斗實際車次、時間與座位","確認 JR 取票方式","確認 1/18 小團集合地點、時間、聯絡方式與取消政策","確認士別成吉思汗訂位資料","確認函館山纜車冬季營運時間","確認幸運小丑漢堡分店營業時間","確認 Suage+ 營業時間、最後點餐與付款方式","確認根室花丸營業時間與候位方式","確認旭山動物園冬季開園與企鵝散步公告","出發前 3–5 天確認暴雪預報","每天出門前查看 JR 北海道運行資訊","確認手機網路、旅遊保險與緊急聯絡資訊"]]];
+var K="hokkaido2027_check",S={};
+try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function drawC(){var tot=0,n=0;
+document.getElementById("cl").innerHTML=C.map(function(c,i){return'<div class="box"><b>'+c[0]+'</b>'+c[1].map(function(t,j){var id=i+"_"+j,on=!!S[id];tot++;if(on)n++;
+return'<label class="ck'+(on?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(on?' checked':'')+'><span>'+t+'</span></label>'}).join("")+'</div>'}).join("");
+var pc=tot?Math.round(n*100/tot):0;document.getElementById("pt").textContent="已完成 "+n+" / "+tot+" 項 ("+pc+"%)";document.getElementById("pb").style.width=pc+"%"}
+drawC();
+document.getElementById("rs").onclick=function(){if(confirm("確定重設全部勾選？")){S={};save();drawC()}};
+
+var tips=[
+["🛂 護照","效期建議至少 6 個月以上；帶機票、訂房與預約資料，並留電子備份。"],
+["💴 日幣現金","函館朝市部分店家不能刷卡，Suage+ 以現金或 PayPay 為主，備足日幣。"],
+["💊 常備藥品","腸胃藥、感冒藥、止痛藥與個人藥品。"],
+["🚆 冬季交通","北海道冬季可能暴雪、強風、JR 延誤或停駛，戶外與跨城市交通都要保留彈性，每天出門前查 JR 北海道運行資訊。"],
+["🧾 最新退稅規定","日本退稅制度自 2026 年 11 月起改為「先付稅、離境時辦理退稅」。實際規定依店家與官方公告，請出發前再確認，並保留護照與購物單據。"]];
+document.getElementById("tipList").innerHTML=tips.map(function(t){return'<div class="tip"><button type="button">'+t[0]+'</button><div class="body">'+t[1]+'</div></div>'}).join("");
+document.addEventListener("click",function(e){var b=e.target.closest(".tip>button");if(b)b.parentNode.classList.toggle("open");
+var s=e.target.closest(".sw button");if(s)show(+s.dataset.d,+s.dataset.k)});
+document.addEventListener("change",function(e){var c=e.target;if(c.dataset&&c.dataset.id){if(c.checked)S[c.dataset.id]=1;else delete S[c.dataset.id];save();drawC()}});
+
+var T=new Date("2027-01-16T12:00:00+08:00");
+function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000)),v=[[Math.floor(s/86400),"天"],[Math.floor(s%86400/3600),"時"],[Math.floor(s%3600/60),"分"],[s%60,"秒"]];
+document.getElementById("cd").innerHTML=v.map(function(x){return"<div><b>"+(x[1]=="天"?x[0]:("0"+x[0]).slice(-2))+"</b><span>"+x[1]+"</span></div>"}).join("")}
+tick();setInterval(tick,1000);
+
+var WX=document.getElementById("wx");
+function avg(){WX.innerHTML='<div class="wx"><div>函館<b>-6~0°C</b>1月約略</div><div>札幌<b>-7~-1°C</b>1月約略</div><div>旭川／美瑛<b>-12~-3°C</b>1月約略</div></div><p class="note">尚未進入預報日期範圍（約出發前 16 天），顯示 1 月大致平均氣溫（約略值）。北海道降雪機率高，請持續查看暴雪預報。</p>'}
+function getW(name,lat,lon){return fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=2027-01-16&end_date=2027-01-20")
+.then(function(r){return r.json()}).then(function(j){
+if(!j.daily||!j.daily.time||j.daily.temperature_2m_max[0]==null)throw new Error("no data");
+return'<b>'+name+'</b><div class="wx">'+j.daily.time.map(function(d,i){return"<div>"+d.slice(5)+"<b>"+Math.round(j.daily.temperature_2m_min[i])+"~"+Math.round(j.daily.temperature_2m_max[i])+"°C</b>☔ "+(j.daily.precipitation_probability_max[i]||0)+"%</div>"}).join("")+"</div>"})}
+Promise.all([getW("函館",41.77,140.73),getW("札幌",43.06,141.35)]).then(function(a){WX.innerHTML=a.join("")+"<p class='note'>函館與札幌市區預報，美瑛、旭川山區請另查。</p>"}).catch(avg);
+</script>
+</body>
+</html>
