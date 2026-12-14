@@ -1,1 +1,1 @@
-# hokkaido-trip
+# hokkaido
